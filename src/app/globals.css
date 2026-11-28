@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+/* Design tokens. `static` keeps every variable in the output so the doodle
+   components and 3D theme can reference them through var(--color-*). */
+@theme static {
+  /* Monochrome, warm-neutral palette. The tree is the only real color on the page. */
+  --color-foam: #f3f3f1;
+  --color-foam-shade: #e8e8e5;
+  --color-foam-line: #d9d9d5;
+  --color-ink: #1c1917;
+  --color-ink-dim: #6b6762;
+
+  --color-teal: #1c1917;
+  --color-teal-deep: #000000;
+  --color-seafoam: #e4e4e0;
+  --color-coral: #1c1917;
+  --color-coral-deep: #b3261e;
+  --color-lagoon: #8a8680;
+  --color-anemone: #a8a49e;
+}
+
+/* Fonts are loaded with next/font/local in layout.tsx and exposed as CSS variables. */
+@theme inline {
+  --font-heading: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    background: var(--color-foam);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-foam);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-foam);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-foam-line);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-teal);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-teal);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
